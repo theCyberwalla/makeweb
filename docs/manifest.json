@@ -1,0 +1,20 @@
+{
+  "buildStamp": "2026-05-24 19:36:20 -05:00",
+  "documents": [
+    {
+      "title": "recommendations_for_directory",
+      "sourcePath": "recommendations_for_directory.md",
+      "htmlPath": "html/recommendations_for_directory.html",
+      "directory": ".",
+      "sortDate": ""
+    },
+    {
+      "title": "Recommended Direction for Make Web",
+      "sourcePath": "recommended.md",
+      "htmlPath": "html/recommended.html",
+      "directory": ".",
+      "sortDate": ""
+    }
+  ],
+  "warnings": []
+}

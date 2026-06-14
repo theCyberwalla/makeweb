@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-name="${default_theme}" data-page-type="index">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${title}</title>
+
+  <!-- Fallback styles for graceful degradation -->
+  <style>
+    :root { --fb-bg: #faf9f7; --fb-text: #1a1a1a; }
+    [data-color-scheme="dark"] { --fb-bg: #0a0a0b; --fb-text: #fafafa; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--fb-bg); color: var(--fb-text); line-height: 1.6; margin: 0; padding: 20px; }
+    .container { max-width: 1000px; margin: 0 auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+    th { background: #f5f5f5; font-weight: 600; }
+    a { color: #6366f1; text-decoration: none; }
+
+    /* Search input */
+    .search-wrapper { margin-bottom: 1rem; }
+    .search-input {
+      width: 100%;
+      padding: 0.6rem 1rem 0.6rem 2.4rem;
+      font-size: 0.95rem;
+      border: 1px solid var(--border-color, #ddd);
+      border-radius: 8px;
+      background: var(--fb-bg);
+      color: var(--fb-text);
+      box-sizing: border-box;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-input:focus { border-color: #6366f1; }
+    .search-wrapper { position: relative; }
+    .search-icon {
+      position: absolute;
+      left: 0.7rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1rem;
+      height: 1rem;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    /* Directory header rows */
+    .dir-header td {
+      font-weight: 600;
+      padding-top: 1.2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border-color, #ddd);
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      opacity: 0.7;
+    }
+    .dir-header td svg {
+      width: 1.2em;
+      height: 1.2em;
+      vertical-align: -0.15em;
+      margin-right: 0.3em;
+    }
+
+    /* File rows */
+    .file-row .source-path {
+      font-size: 0.85em;
+      opacity: 0.55;
+      font-family: ui-monospace, "Cascadia Code", "Source Code Pro", monospace;
+    }
+
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+      opacity: 0.5;
+      font-style: italic;
+    }
+
+    /* Pinned shortcuts bar (fallback styles; full styling in index.css) */
+    .shortcuts-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0 0 1rem 0;
+    }
+    .shortcut-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      background: var(--fb-bg);
+      color: var(--fb-text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      line-height: 1;
+    }
+    .shortcut-btn:hover { border-color: #6366f1; }
+    .shortcut-btn svg { width: 1.05em; height: 1.05em; }
+  </style>
+
+  <!-- Primary stylesheets -->
+  <link rel="stylesheet" href="${css_core}">
+  <link rel="stylesheet" href="${css_page}">
+  ${theme_css_links}
+</head>
+<body>
+  <div class="container">
+    <header class="index-toolbar">
+      <nav class="shortcuts-bar" aria-label="Pinned shortcuts">
+${shortcuts_html}
+      </nav>
+      <div class="index-controls">
+        <button class="width-toggle" aria-label="Toggle full width" title="Toggle full width">
+          <svg class="icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+          </svg>
+          <svg class="icon-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+          </svg>
+        </button>
+
+        <div class="theme-toggle" role="group" aria-label="Theme toggle">
+          <button class="theme-btn active" data-color-scheme="light" aria-label="Light mode" title="Light mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+          <button class="theme-btn" data-color-scheme="dark" aria-label="Dark mode" title="Dark mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+
+        <select id="theme-selector" class="theme-selector" aria-label="Select theme">
+          ${theme_selector_options}
+        </select>
+      </div>
+    </header>
+
+    <!-- Index Layout: Sidebar + Main Content -->
+    <div class="index-layout">
+      <aside class="dir-sidebar">
+        ${dir_sidebar_html}
+      </aside>
+      <div class="index-main">
+        <!-- Browser Section -->
+        <section class="browser-wrapper" aria-label="Document browser">
+          <div class="browser-header" id="browser-header">
+            <div>
+              <nav class="breadcrumb" id="breadcrumb" aria-label="Current directory"></nav>
+              <h2 id="scope-title">Root Directories</h2>
+              <p id="scope-summary"></p>
+            </div>
+            <div class="browser-actions">
+              <button type="button" class="scope-reset-btn" id="recent-toggle">Recent</button>
+              <button type="button" class="scope-reset-btn" id="scope-reset">All</button>
+            </div>
+          </div>
+
+          <div class="search-wrapper browser-search">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" class="search-input" id="search-input" placeholder="Search within this view..." autocomplete="off">
+          </div>
+
+          <div class="browser-section" id="folder-section">
+            <div class="browser-section-title">Folders</div>
+            <div class="folder-grid" id="folder-grid"></div>
+          </div>
+
+          <div class="browser-section">
+            <div class="document-section-header">
+              <div class="browser-section-title">Documents</div>
+              <select id="sort-selector" class="sort-selector" aria-label="Sort documents">
+                <option value="date">Newest</option>
+                <option value="title">Title</option>
+                <option value="path">Path</option>
+              </select>
+            </div>
+            <div class="document-list" id="document-list"></div>
+          </div>
+
+          <div class="no-results" id="no-results">No matching documents found.</div>
+        </section>
+        ${deleted_section_html}
+      </div>
+    </div>
+    <footer class="index-footer">
+      <span>Built ${build_stamp}</span>
+      ${warnings_html}
+    </footer>
+  </div>
+
+  <script type="application/json" id="mw-index-data">${index_data_json}</script>
+  <script>
+    // Scoped Document Browser
+    (function() {
+      const dataEl = document.getElementById('mw-index-data');
+      const data = dataEl ? JSON.parse(dataEl.textContent) : { documents: [] };
+      const documents = data.documents || [];
+      const dirs = buildDirectories(documents);
+      let currentScope = '';
+      let query = '';
+
+        const folderSection = document.getElementById('folder-section');
+        const browserHeader = document.getElementById('browser-header');
+        const folderGrid = document.getElementById('folder-grid');
+      const documentList = document.getElementById('document-list');
+      const breadcrumb = document.getElementById('breadcrumb');
+      const scopeTitle = document.getElementById('scope-title');
+      const scopeSummary = document.getElementById('scope-summary');
+      const noResults = document.getElementById('no-results');
+      const searchInput = document.getElementById('search-input');
+      const scopeReset = document.getElementById('scope-reset');
+      const recentToggle = document.getElementById('recent-toggle');
+      const sortSelector = document.getElementById('sort-selector');
+      let sortMode = 'date';
+      let recentOnly = false;
+
+      function normalizeDir(dir) {
+        return !dir || dir === '.' ? '' : dir;
+      }
+
+      function displayName(dir) {
+        if (!dir) return 'Home';
+        const parts = dir.split('/');
+        return parts[parts.length - 1];
+      }
+
+      function buildDirectories(docs) {
+        const map = new Map();
+        map.set('', { path: '', name: 'Home', parent: null, children: new Set(), directDocs: [], recursiveDocs: [] });
+
+        docs.forEach(doc => {
+          const dir = normalizeDir(doc.directory);
+          const parts = dir ? dir.split('/') : [];
+          let path = '';
+          parts.forEach(part => {
+            const parent = path;
+            path = path ? path + '/' + part : part;
+            if (!map.has(path)) {
+              map.set(path, { path, name: part, parent, children: new Set(), directDocs: [], recursiveDocs: [] });
+            }
+            map.get(parent).children.add(path);
+          });
+          const node = map.get(dir) || map.get('');
+          node.directDocs.push(doc);
+          let parentPath = dir;
+          while (parentPath !== null) {
+            const parentNode = map.get(parentPath);
+            if (parentNode) parentNode.recursiveDocs.push(doc);
+            parentPath = parentNode ? parentNode.parent : null;
+          }
+        });
+
+        return map;
+      }
+
+      function docsInScope(scope) {
+        const node = dirs.get(scope);
+        return node ? node.recursiveDocs.slice() : [];
+      }
+
+      function childDirs(scope) {
+        const node = dirs.get(scope);
+        if (!node) return [];
+        return Array.from(node.children).map(path => dirs.get(path)).filter(Boolean)
+          .sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      function sortDocs(items) {
+        return items.slice().sort((a, b) => {
+          if (sortMode === 'title') return a.title.localeCompare(b.title);
+          if (sortMode === 'path') return a.sourcePath.localeCompare(b.sourcePath);
+          if (a.sortDate && b.sortDate && a.sortDate !== b.sortDate) return b.sortDate.localeCompare(a.sortDate);
+          if (a.sortDate && !b.sortDate) return -1;
+          if (!a.sortDate && b.sortDate) return 1;
+          return a.title.localeCompare(b.title);
+        });
+      }
+
+      function matchesQuery(doc) {
+        if (!query) return true;
+        const haystack = (doc.title + ' ' + doc.sourcePath + ' ' + doc.directory).toLowerCase();
+        return haystack.includes(query);
+      }
+
+      function setScope(scope) {
+        currentScope = normalizeDir(scope);
+        query = '';
+        recentOnly = false;
+        if (searchInput) searchInput.value = '';
+        history.replaceState(null, '', currentScope ? '#dir=' + encodeURIComponent(currentScope) : location.pathname + location.search);
+        render();
+      }
+
+      function renderBreadcrumb() {
+        const parts = currentScope ? currentScope.split('/') : [];
+        const crumbs = [{ label: 'Home', path: '' }];
+        let path = '';
+        parts.forEach(part => {
+          path = path ? path + '/' + part : part;
+          crumbs.push({ label: part, path });
+        });
+        breadcrumb.innerHTML = crumbs.map((crumb, index) => {
+          const current = index === crumbs.length - 1;
+          return `<button type="button" data-scope="${escapeAttr(crumb.path)}" ${current ? 'aria-current="page"' : ''}>${escapeHtml(crumb.label)}</button>`;
+        }).join('<span>/</span>');
+      }
+
+      function renderFolders(children) {
+        folderSection.style.display = children.length ? '' : 'none';
+        folderGrid.innerHTML = children.map(dir => {
+          const docCount = dir.recursiveDocs.length;
+          const childCount = dir.children.size;
+          const docLabel = docCount === 1 ? 'document' : 'documents';
+          const folderLabel = childCount === 1 ? 'folder' : 'folders';
+          return `<button type="button" class="folder-card" data-scope="${escapeAttr(dir.path)}">
+            <span class="folder-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
+            <span class="folder-card-title">${escapeHtml(dir.name)}</span>
+            <span class="folder-card-meta">${docCount} ${docLabel}${childCount ? `, ${childCount} ${folderLabel}` : ''}</span>
+          </button>`;
+        }).join('');
+      }
+
+      function renderDocuments(items) {
+        documentList.innerHTML = items.map(doc => {
+          const date = doc.sortDate ? `<span class="document-date">${escapeHtml(doc.sortDate)}</span>` : '';
+          return `<a class="document-row" href="${escapeAttr(doc.htmlPath)}">
+            <span class="document-title">${escapeHtml(doc.title)}</span>
+            <span class="document-path">${escapeHtml(doc.sourcePath)}</span>
+            ${date}
+          </a>`;
+        }).join('');
+      }
+
+      function render() {
+        const node = dirs.get(currentScope) || dirs.get('');
+        const scopedDocs = docsInScope(currentScope);
+        let documentBase = !currentScope && !query ? node.directDocs.slice() : scopedDocs;
+        if (recentOnly) {
+          documentBase = sortDocs(scopedDocs.filter(doc => doc.sortDate)).slice(0, 12);
+        }
+        const visibleDocs = sortDocs(documentBase.filter(matchesQuery));
+        const children = childDirs(currentScope).filter(dir => {
+          if (!query) return true;
+          return dir.name.toLowerCase().includes(query) || dir.recursiveDocs.some(matchesQuery);
+        });
+
+        scopeTitle.textContent = currentScope ? displayName(currentScope) : 'Root Directories';
+        const docLabel = scopedDocs.length === 1 ? 'document' : 'documents';
+        const folderLabel = node.children.size === 1 ? 'folder' : 'folders';
+        scopeSummary.textContent = `${scopedDocs.length} ${docLabel}, ${node.children.size} ${folderLabel}${recentOnly ? ', recent documents' : ''}`;
+        browserHeader.style.display = currentScope ? '' : 'none';
+
+        renderBreadcrumb();
+        renderFolders(children);
+        renderDocuments(visibleDocs);
+        noResults.style.display = visibleDocs.length === 0 && children.length === 0 ? 'block' : 'none';
+
+        document.querySelectorAll('.dir-sidebar [data-dir]').forEach(btn => {
+          const active = normalizeDir(btn.getAttribute('data-dir')) === currentScope;
+          btn.classList.toggle('active', active);
+          if (active) {
+            let current = btn.closest('.dir-children');
+            while (current) {
+              current.parentElement.classList.add('expanded');
+              current = current.parentElement.closest('.dir-children');
+            }
+          }
+        });
+        if (recentToggle) recentToggle.classList.toggle('active', recentOnly);
+      }
+
+      function escapeHtml(value) {
+        return String(value || '').replace(/[&<>"']/g, ch => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+      }
+
+      function escapeAttr(value) {
+        return escapeHtml(value);
+      }
+
+      // Expand all / Collapse all
+      var expandBtn = document.getElementById('dir-expand-all');
+      var collapseBtn = document.getElementById('dir-collapse-all');
+      if (expandBtn) {
+        expandBtn.addEventListener('click', function() {
+          document.querySelectorAll('.dir-sidebar .dir-node').forEach(function(n) {
+            n.classList.add('expanded');
+          });
+        });
+      }
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', function() {
+          document.querySelectorAll('.dir-sidebar .dir-node').forEach(function(n) {
+            n.classList.remove('expanded');
+          });
+        });
+      }
+
+      document.querySelectorAll('.dir-toggle').forEach(toggle => {
+        toggle.addEventListener('click', function() {
+          this.closest('.dir-node').classList.toggle('expanded');
+        });
+      });
+
+      document.addEventListener('click', event => {
+        const scoped = event.target.closest('[data-scope]');
+        if (scoped) {
+          setScope(scoped.getAttribute('data-scope'));
+          return;
+        }
+        const dirButton = event.target.closest('.dir-sidebar [data-dir]');
+        if (dirButton) {
+          setScope(dirButton.getAttribute('data-dir'));
+          const parent = dirButton.closest('.dir-children');
+          let current = parent;
+          while (current) {
+            current.parentElement.classList.add('expanded');
+            current = current.parentElement.closest('.dir-children');
+          }
+        }
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function() {
+          query = this.value.toLowerCase().trim();
+          recentOnly = false;
+          render();
+        });
+      }
+      if (scopeReset) scopeReset.addEventListener('click', () => setScope(''));
+      if (recentToggle) {
+        recentToggle.addEventListener('click', () => {
+          recentOnly = !recentOnly;
+          render();
+        });
+      }
+      if (sortSelector) {
+        sortSelector.addEventListener('change', () => {
+          sortMode = sortSelector.value;
+          render();
+        });
+      }
+
+      const hashMatch = location.hash.match(/^#dir=(.+)$/);
+      if (hashMatch) currentScope = normalizeDir(decodeURIComponent(hashMatch[1]));
+      render();
+    })();
+
+    // Width Toggle Functionality
+    (function() {
+      const widthToggle = document.querySelector('.width-toggle');
+      const html = document.documentElement;
+      const body = document.body;
+
+      const savedWidth = localStorage.getItem('page-width') || 'normal';
+      if (savedWidth === 'wide') {
+        html.setAttribute('data-width', 'wide');
+        body.classList.add('width-wide');
+      }
+
+      if (widthToggle) {
+        widthToggle.addEventListener('click', () => {
+          const isWide = html.getAttribute('data-width') === 'wide' || body.classList.contains('width-wide');
+          if (isWide) {
+            html.setAttribute('data-width', 'normal');
+            body.classList.remove('width-wide');
+            localStorage.setItem('page-width', 'normal');
+          } else {
+            html.setAttribute('data-width', 'wide');
+            body.classList.add('width-wide');
+            localStorage.setItem('page-width', 'wide');
+          }
+        });
+      }
+    })();
+
+    // Color Scheme Toggle Functionality (Light/Dark)
+    (function() {
+      const themeBtns = document.querySelectorAll('.theme-btn');
+      const html = document.documentElement;
+
+      const savedColorScheme = localStorage.getItem('color-scheme') || 'light';
+      html.setAttribute('data-color-scheme', savedColorScheme);
+      updateThemeButtons(savedColorScheme);
+
+      themeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const colorScheme = btn.getAttribute('data-color-scheme');
+          html.setAttribute('data-color-scheme', colorScheme);
+          localStorage.setItem('color-scheme', colorScheme);
+          updateThemeButtons(colorScheme);
+        });
+      });
+
+      function updateThemeButtons(activeColorScheme) {
+        themeBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-color-scheme') === activeColorScheme);
+        });
+      }
+
+      if (!localStorage.getItem('color-scheme')) {
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const colorScheme = prefersDark ? 'dark' : 'light';
+        html.setAttribute('data-color-scheme', colorScheme);
+        localStorage.setItem('color-scheme', colorScheme);
+        updateThemeButtons(colorScheme);
+      }
+
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+        if (!localStorage.getItem('color-scheme')) {
+          const colorScheme = e.matches ? 'dark' : 'light';
+          html.setAttribute('data-color-scheme', colorScheme);
+          updateThemeButtons(colorScheme);
+        }
+      });
+    })();
+
+    // Theme Name Selector Functionality
+    (function() {
+      const themeSelector = document.getElementById('theme-selector');
+      const html = document.documentElement;
+
+      if (themeSelector) {
+        const savedThemeName = localStorage.getItem('theme-name');
+        if (savedThemeName) {
+          html.setAttribute('data-theme-name', savedThemeName);
+          themeSelector.value = savedThemeName;
+        }
+
+        themeSelector.addEventListener('change', () => {
+          const themeName = themeSelector.value;
+          html.setAttribute('data-theme-name', themeName);
+          localStorage.setItem('theme-name', themeName);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

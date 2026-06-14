@@ -1,0 +1,601 @@
+/* ============================================
+   THEME-EDITORIAL.CSS
+   Working-document editorial theme — warm cream
+   background, deep navy ink, refined slate-blue
+   accent. Modeled on notes-system-plan.html.
+   Scoped to [data-theme-name="editorial"]
+   Version: 1.0
+   ============================================ */
+
+/* ============================================
+   Light Mode - Editorial Theme
+   ============================================ */
+
+[data-theme-name="editorial"] {
+  /* Warm paper-like backgrounds */
+  --bg-primary: #f7f6f2;
+  --bg-secondary: #fbfaf6;
+  --bg-tertiary: #efece4;
+
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-hover: rgba(31, 35, 48, 0.025);
+
+  /* Deep ink hierarchy */
+  --text-primary: #1f2330;
+  --text-secondary: #4a5063;
+  --text-tertiary: #7a7f8c;
+  --text-muted: #9aa0ad;
+
+  /* Refined slate-blue accent */
+  --accent-primary: #3a5a8c;
+  --accent-secondary: #4d72a6;
+  --accent-tertiary: #6989b8;
+  --accent-hover: #2c4870;
+
+  /* Restrained gradients — solid feel */
+  --gradient-header: linear-gradient(135deg, #3a5a8c 0%, #2c4870 100%);
+  --gradient-accent: linear-gradient(90deg, #3a5a8c 0%, #4d72a6 100%);
+
+  /* Warm taupe borders */
+  --border-light: #e3e1d8;
+  --border-medium: #d4d2c9;
+  --border-strong: #b8b5aa;
+
+  /* Code block — same deep navy as ink */
+  --code-bg: #1f2330;
+  --code-ink: #e8eaed;
+
+  /* Soft, paper-document shadows */
+  --shadow-sm: 0 1px 2px rgba(20, 25, 40, 0.04);
+  --shadow-md: 0 1px 2px rgba(20, 25, 40, 0.04), 0 2px 12px rgba(20, 25, 40, 0.06);
+  --shadow-lg: 0 4px 8px rgba(20, 25, 40, 0.06), 0 8px 24px rgba(20, 25, 40, 0.06);
+  --shadow-xl: 0 12px 28px rgba(20, 25, 40, 0.10);
+  --shadow-glow: none;
+}
+
+/* ============================================
+   Dark Mode - Editorial Theme
+   ============================================ */
+
+[data-theme-name="editorial"][data-color-scheme="dark"] {
+  --bg-primary: #15171f;
+  --bg-secondary: #1c1f2a;
+  --bg-tertiary: #242836;
+
+  --surface: #1c1f2a;
+  --surface-elevated: #242836;
+  --surface-hover: rgba(255, 255, 255, 0.03);
+
+  --text-primary: #e8eaed;
+  --text-secondary: #c5c8d1;
+  --text-tertiary: #9aa0ad;
+  --text-muted: #6f7585;
+
+  --accent-primary: #8aa8d4;
+  --accent-secondary: #a5bee0;
+  --accent-tertiary: #c2d3eb;
+  --accent-hover: #6989b8;
+
+  --gradient-header: linear-gradient(135deg, #2c4870 0%, #1f2330 100%);
+  --gradient-accent: linear-gradient(90deg, #8aa8d4 0%, #a5bee0 100%);
+
+  --border-light: #2d313f;
+  --border-medium: #3a3f50;
+  --border-strong: #525868;
+
+  --code-bg: #0f111a;
+  --code-ink: #e8eaed;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 16px 32px rgba(0, 0, 0, 0.5);
+  --shadow-glow: none;
+}
+
+/* ============================================
+   Editorial Theme Component Styles
+   ============================================ */
+
+/* Page container — wider editorial measure */
+[data-theme-name="editorial"] .container {
+  max-width: 1080px;
+}
+
+/* Body font — system sans, no Inter */
+[data-theme-name="editorial"] body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* Header — restrained, no shimmer */
+[data-theme-name="editorial"] .header-card {
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
+}
+
+[data-theme-name="editorial"][data-color-scheme="dark"] .header-card {
+  animation: none;
+  box-shadow: var(--shadow-lg);
+}
+
+[data-theme-name="editorial"] .header-accent-bar {
+  background: var(--accent-primary);
+}
+
+[data-theme-name="editorial"] .header-accent-bar::after {
+  display: none;
+}
+
+[data-theme-name="editorial"] .gradient-title {
+  background: none;
+  -webkit-background-clip: initial;
+  -webkit-text-fill-color: initial;
+  background-clip: initial;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+/* Frontmatter meta row — labeled spans under the subtitle */
+[data-theme-name="editorial"] .meta {
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--text-tertiary);
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+[data-theme-name="editorial"] .meta strong {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* Editorial-style eyebrow badge */
+[data-theme-name="editorial"] .header-badge {
+  background: var(--bg-secondary);
+  color: var(--accent-primary);
+  border: 1px solid var(--border-light);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  font-size: 0.72rem;
+}
+
+[data-theme-name="editorial"][data-color-scheme="dark"] .header-badge {
+  background: var(--surface-elevated);
+  color: var(--accent-primary);
+}
+
+/* Headings — match source typography */
+[data-theme-name="editorial"] article h1,
+[data-theme-name="editorial"] .gradient-title {
+  font-size: 38px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+[data-theme-name="editorial"] article h2 {
+  font-size: 26px;
+  letter-spacing: -0.005em;
+  font-weight: 600;
+  border-bottom: none;
+  margin-top: 3.5rem;
+  margin-bottom: 0.5rem;
+}
+
+[data-theme-name="editorial"] article h2:first-child,
+[data-theme-name="editorial"] article > h2:first-of-type {
+  margin-top: 0;
+}
+
+[data-theme-name="editorial"] article h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+[data-theme-name="editorial"] article h4 {
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  font-weight: 600;
+  margin-top: 1.25rem;
+}
+
+/* First paragraph after an H2 reads as a quiet section lead */
+[data-theme-name="editorial"] article h2 + p {
+  color: var(--text-secondary);
+  max-width: 760px;
+  margin-bottom: 1.5rem;
+}
+
+/* Links — underline on hover, no animated bar */
+[data-theme-name="editorial"] a::after {
+  display: none;
+}
+
+[data-theme-name="editorial"] a {
+  color: var(--accent-primary);
+  border-bottom: none;
+}
+
+[data-theme-name="editorial"] a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  border-bottom-color: transparent;
+}
+
+/* Inline code — soft accent pill, SF Mono first */
+[data-theme-name="editorial"] code {
+  background: #e6edf6;
+  color: var(--accent-primary);
+  border: none;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 13px;
+  font-family: "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+[data-theme-name="editorial"][data-color-scheme="dark"] code {
+  background: rgba(138, 168, 212, 0.12);
+  color: var(--accent-tertiary);
+}
+
+/* Code blocks — deep navy slab */
+[data-theme-name="editorial"] pre {
+  background: var(--code-bg);
+  color: var(--code-ink);
+  border: none;
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+
+[data-theme-name="editorial"] pre code {
+  background: none;
+  color: inherit;
+  border: none;
+  padding: 0;
+}
+
+/* Blockquotes — quiet, accent left rule */
+[data-theme-name="editorial"] blockquote {
+  background: var(--bg-secondary);
+  border-left: 3px solid var(--accent-primary);
+  border-radius: 0 6px 6px 0;
+  color: var(--text-primary);
+  padding: 12px 18px;
+  margin: 0 0 14px;
+}
+
+[data-theme-name="editorial"][data-color-scheme="dark"] blockquote {
+  background: var(--surface-elevated);
+  border-left-color: var(--accent-primary);
+}
+
+/* ============================================
+   Callouts — :> [!type] Title body
+   Six variants: note / info / warn / good / tip / caution
+   ============================================ */
+
+[data-theme-name="editorial"] .callout {
+  background: #e6edf6;
+  border-left: 3px solid var(--accent-primary);
+  border-radius: 0 6px 6px 0;
+  padding: 14px 18px;
+  margin: 0 0 14px;
+  color: var(--text-primary);
+}
+
+[data-theme-name="editorial"] .callout-title {
+  font-weight: 600;
+  color: var(--accent-primary);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+[data-theme-name="editorial"] .callout-body {
+  font-size: 14px;
+}
+
+/* Warn / caution — orange */
+[data-theme-name="editorial"] .callout-warn,
+[data-theme-name="editorial"] .callout-caution {
+  background: #fbeee0;
+  border-left-color: #b4541e;
+}
+[data-theme-name="editorial"] .callout-warn .callout-title,
+[data-theme-name="editorial"] .callout-caution .callout-title {
+  color: #b4541e;
+}
+
+/* Good / tip — green */
+[data-theme-name="editorial"] .callout-good,
+[data-theme-name="editorial"] .callout-tip {
+  background: #e3f1e7;
+  border-left-color: #1f6b3a;
+}
+[data-theme-name="editorial"] .callout-good .callout-title,
+[data-theme-name="editorial"] .callout-tip .callout-title {
+  color: #1f6b3a;
+}
+
+/* Note / info — accent (default; explicit so the cascade is predictable) */
+[data-theme-name="editorial"] .callout-note,
+[data-theme-name="editorial"] .callout-info {
+  background: #e6edf6;
+  border-left-color: var(--accent-primary);
+}
+
+/* Dark-mode tints — translucent over the surface */
+[data-theme-name="editorial"][data-color-scheme="dark"] .callout {
+  background: rgba(138, 168, 212, 0.12);
+}
+[data-theme-name="editorial"][data-color-scheme="dark"] .callout-warn,
+[data-theme-name="editorial"][data-color-scheme="dark"] .callout-caution {
+  background: rgba(180, 84, 30, 0.14);
+  border-left-color: #d97a3f;
+}
+[data-theme-name="editorial"][data-color-scheme="dark"] .callout-warn .callout-title,
+[data-theme-name="editorial"][data-color-scheme="dark"] .callout-caution .callout-title {
+  color: #e8a16d;
+}
+[data-theme-name="editorial"][data-color-scheme="dark"] .callout-good,
+[data-theme-name="editorial"][data-color-scheme="dark"] .callout-tip {
+  background: rgba(31, 107, 58, 0.16);
+  border-left-color: #4ea36e;
+}
+[data-theme-name="editorial"][data-color-scheme="dark"] .callout-good .callout-title,
+[data-theme-name="editorial"][data-color-scheme="dark"] .callout-tip .callout-title {
+  color: #7fc796;
+}
+
+/* Tables — newspaper style: row rules only, no outer frame */
+[data-theme-name="editorial"] article table {
+  box-shadow: none;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  margin: 12px 0 20px;
+}
+
+[data-theme-name="editorial"] article th,
+[data-theme-name="editorial"] article td {
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-light);
+  border-left: none;
+  border-right: none;
+  border-top: none;
+}
+
+[data-theme-name="editorial"] article th {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+[data-theme-name="editorial"] article tbody tr:last-child td {
+  border-bottom: none;
+}
+
+[data-theme-name="editorial"] article tbody tr:hover {
+  background: var(--surface-hover);
+}
+
+/* Table of contents — bordered card with quiet ink links */
+[data-theme-name="editorial"] .toc-header {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-light);
+}
+
+[data-theme-name="editorial"] .toc a {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+[data-theme-name="editorial"] .toc a:hover {
+  color: var(--accent-primary);
+  transform: none;
+  text-shadow: none;
+  text-decoration: underline;
+}
+
+/* Horizontal rule */
+[data-theme-name="editorial"] hr {
+  background: var(--border-light);
+  opacity: 1;
+}
+
+/* Note / stat icons — subtle accent tint, no scaling */
+[data-theme-name="editorial"] .note-icon,
+[data-theme-name="editorial"] .stat-icon {
+  background: #e6edf6;
+  color: var(--accent-primary);
+}
+
+[data-theme-name="editorial"][data-color-scheme="dark"] .note-icon,
+[data-theme-name="editorial"][data-color-scheme="dark"] .stat-icon {
+  background: rgba(138, 168, 212, 0.12);
+  color: var(--accent-tertiary);
+}
+
+[data-theme-name="editorial"] tr:hover .note-icon,
+[data-theme-name="editorial"] .stat-icon:hover {
+  background: #d6e2f1;
+  transform: none;
+}
+
+[data-theme-name="editorial"][data-color-scheme="dark"] tr:hover .note-icon,
+[data-theme-name="editorial"][data-color-scheme="dark"] .stat-icon:hover {
+  background: rgba(138, 168, 212, 0.2);
+}
+
+/* Page nav — calm hover */
+[data-theme-name="editorial"] .page-nav a:hover,
+[data-theme-name="editorial"] .page-nav a:hover::before {
+  transform: none;
+}
+
+/* Scrollbar */
+[data-theme-name="editorial"] ::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+[data-theme-name="editorial"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+/* Selection — pale slate-blue */
+[data-theme-name="editorial"] ::selection {
+  background: rgba(58, 90, 140, 0.18);
+  color: inherit;
+}
+
+[data-theme-name="editorial"][data-color-scheme="dark"] ::selection {
+  background: rgba(138, 168, 212, 0.3);
+  color: inherit;
+}
+
+/* Focus — accent outline, no glow */
+[data-theme-name="editorial"] *:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* List markers — accent color */
+[data-theme-name="editorial"] li::marker {
+  color: var(--accent-primary);
+}
+
+/* Bullet-list item gap — match source's tight rhythm */
+[data-theme-name="editorial"] article ul > li {
+  margin: 4px 0;
+}
+
+/* ============================================
+   Numbered lists — card + circular badge
+   Styled like the goal-list / roadmap blocks in
+   notes-system-plan.html. Scoped to article so
+   the TOC and table cells aren't affected.
+   ============================================ */
+
+[data-theme-name="editorial"] article ol {
+  list-style: none;
+  padding-left: 0;
+  margin: 1.25rem 0;
+  counter-reset: editorial-ol;
+}
+
+[data-theme-name="editorial"] article ol > li {
+  counter-increment: editorial-ol;
+  position: relative;
+  padding: 16px 16px 16px 56px;
+  margin: 0 0 12px 0;
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  list-style: none;
+}
+
+[data-theme-name="editorial"] article ol > li::before,
+[data-theme-name="editorial"] article ol > li::marker {
+  content: none;
+}
+
+[data-theme-name="editorial"] article ol > li::before {
+  content: counter(editorial-ol);
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  width: 28px;
+  height: 28px;
+  background: var(--accent-primary);
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1;
+  box-shadow: 0 1px 2px rgba(20, 25, 40, 0.15);
+}
+
+/* Goal-card structure — the first line of every ordered-list item is
+   auto-wrapped as .goal-title; everything else lands in .goal-desc. */
+[data-theme-name="editorial"] article ol > li > .goal-title {
+  display: block;
+  color: var(--text-primary);
+  font-weight: 600;
+  margin-bottom: 4px;
+  font-size: 1.02em;
+}
+
+[data-theme-name="editorial"] article ol > li > .goal-desc {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 0.95em;
+  line-height: 1.55;
+}
+
+/* Nested ordered lists revert to a calmer numbered look so
+   they don't compound into nested cards. */
+[data-theme-name="editorial"] article ol ol {
+  counter-reset: editorial-ol-inner;
+  margin: 0.5rem 0 0;
+  padding-left: 1.5rem;
+}
+
+[data-theme-name="editorial"] article ol ol > li {
+  counter-increment: editorial-ol-inner;
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 2px 0 2px 0;
+  margin: 2px 0;
+}
+
+[data-theme-name="editorial"] article ol ol > li::before {
+  content: counter(editorial-ol-inner) ".";
+  position: static;
+  background: none;
+  color: var(--accent-primary);
+  width: auto;
+  height: auto;
+  display: inline;
+  font-weight: 600;
+  font-size: inherit;
+  margin-right: 6px;
+  box-shadow: none;
+}
+
+[data-theme-name="editorial"][data-color-scheme="dark"] article ol > li::before {
+  background: var(--accent-primary);
+  color: var(--bg-primary);
+}
+
+/* Theme picker — calm states */
+[data-theme-name="editorial"] .theme-toggle {
+  background: var(--bg-secondary);
+}
+
+[data-theme-name="editorial"] .theme-btn.active {
+  background: var(--surface);
+  border-color: var(--accent-primary);
+  box-shadow: 0 1px 2px rgba(58, 90, 140, 0.15);
+}
